@@ -1,0 +1,123 @@
+/*
+ * Thème EndoriumFort pour la page d'état Upptime.
+ * Couleurs, police et rayons repris de la console EndoriumFort (direction E,
+ * src/shared/theme.css). Clair par défaut, sombre si le système l'est.
+ */
+:root {
+  --ef-bg: #f5f6f8;
+  --ef-panel: #ffffff;
+  --ef-sub: #f1f3f5;
+  --ef-line: #e3e6ea;
+  --ef-line-2: #cfd4da;
+  --ef-text: #16191d;
+  --ef-text-2: #4d5561;
+  --ef-muted: #848b96;
+  --ef-accent: #3a64f0;
+  --ef-accent-bg: #eef2fe;
+  --ef-danger: #cf222e;
+  --ef-danger-bg: #ffebe9;
+  --ef-ok: #1a7f37;
+  --ef-ok-bg: #e9f6ec;
+  --ef-warn: #9a6700;
+  --ef-warn-bg: #fff8e1;
+  --ef-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --ef-font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ef-mono: 'Cascadia Mono', Consolas, ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Variables Upptime */
+  --body-background-color: var(--ef-bg);
+  --body-text-color: var(--ef-text);
+  --card-background-color: var(--ef-panel);
+  --card-border-color: var(--ef-line);
+  --nav-background-color: var(--ef-panel);
+  --nav-border-bottom-color: var(--ef-line);
+  --nav-current-border-bottom-color: var(--ef-accent);
+  --down-border-left-color: var(--ef-danger);
+  --down-background-color: var(--ef-danger-bg);
+  --degraded-border-left-color: var(--ef-warn);
+  --up-border-left-color: var(--ef-ok);
+  --tag-color: #ffffff;
+  --tag-up-background-color: var(--ef-ok);
+  --tag-down-background-color: var(--ef-danger);
+  --tag-degraded-background-color: var(--ef-warn);
+  --change-background-color: var(--ef-warn-bg);
+  --error-button-border-color: var(--ef-accent);
+  --error-button-background-color: var(--ef-accent);
+  --error-button-color: #ffffff;
+  --submit-button-border-color: var(--ef-accent);
+  --submit-button-background-color: var(--ef-accent);
+  --submit-button-color: #ffffff;
+  --code-color: var(--ef-text);
+  --code-background-color: var(--ef-sub);
+  --graph-opacity: 1;
+  --graph-filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ef-bg: #0f1115;
+    --ef-panel: #171a1f;
+    --ef-sub: #1d2127;
+    --ef-line: #2a2f37;
+    --ef-line-2: #3a404a;
+    --ef-text: #e7e9ec;
+    --ef-text-2: #b4bac3;
+    --ef-muted: #858c97;
+    --ef-accent: #5b8def;
+    --ef-accent-bg: #1a2740;
+    --ef-danger: #f0525c;
+    --ef-danger-bg: #3a1a1c;
+    --ef-ok: #3fb760;
+    --ef-ok-bg: #14301d;
+    --ef-warn: #d29922;
+    --ef-warn-bg: #2e2510;
+    --ef-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --tag-color: #0f1115;
+  }
+  /* Le logo est sombre sur fond transparent : inversé sur fond sombre. */
+  nav img { filter: invert(1); }
+}
+
+/* Typographie et formes de la console */
+body {
+  font-family: var(--ef-font);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--ef-font); color: var(--ef-text); }
+h1, h2 { font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ef-muted); opacity: 1; }
+h4 { font-weight: 600; }
+a { color: var(--ef-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--ef-mono); }
+
+nav { box-shadow: var(--ef-shadow); }
+nav a { color: var(--ef-text-2); }
+nav a:hover { color: var(--ef-text); text-decoration: none; }
+nav [aria-current] { color: var(--ef-text); font-weight: 600; }
+nav img { border-radius: 6px; }
+
+article {
+  border-radius: 8px;
+  box-shadow: var(--ef-shadow);
+  color: var(--ef-text);
+}
+article.up, article.down, article.degraded { border-left-width: 3px !important; }
+article h4 a, article.link a { color: var(--ef-text); }
+article + article { margin-top: 8px; }
+
+.tag {
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  letter-spacing: 0.02em;
+}
+
+/* Chiffres (disponibilité, temps de réponse) en police à chasse fixe */
+dd, .data { font-family: var(--ef-mono); font-variant-numeric: tabular-nums; }
+
+a.error-button, .submit-button { border-radius: 6px; }
