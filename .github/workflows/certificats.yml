@@ -32,7 +32,6 @@ jobs:
           invoice.endorium.space:443:
           crm.endorium.space:443:
           endorium.space:443:
-          mail.endorium.space:587:smtp
           mail.endorium.space:465:
           mail.endorium.space:993:
           "
