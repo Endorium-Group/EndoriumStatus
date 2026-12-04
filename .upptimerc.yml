@@ -12,9 +12,12 @@ sites:
   - name: Bastion
     url: https://bastion.endorium.space
     maxResponseTime: 3000
+  # Facturation : volontairement non joignable depuis l'extérieur, le
+  # serveur répond 403. Un 403 prouve qu'il est en ligne : accepté ici.
   - name: Facturation
     url: https://invoice.endorium.space
     maxResponseTime: 3000
+    expectedStatusCodes: [200, 201, 202, 204, 301, 302, 303, 307, 308, 403]
   - name: CRM
     url: https://crm.endorium.space
     maxResponseTime: 3000
@@ -23,14 +26,8 @@ sites:
     maxResponseTime: 3000
 
   # ------------------------------ Messagerie -------------------------------
-  # 587 : la bannière SMTP arrive en clair avant STARTTLS, on vérifie
-  # qu'elle commence par « 220 » (serveur SMTP réellement prêt).
-  - name: Mail SMTP (587)
-    slug: mail-smtp-587
-    check: "tcp"
-    url: mail.endorium.space
-    port: 587
-    __dangerous__body_down_if_regex_missing: "^220"
+  # SMTP : uniquement 465 (TLS implicite), pas de 587. Réception sur 25 :
+  # voir plus bas.
   # 465 et 993 sont en TLS dès la connexion : Upptime ne parle pas TLS en
   # TCP, on vérifie seulement que le port accepte la connexion.
   - name: Mail SMTPS (465)
@@ -56,13 +53,21 @@ sites:
 assignees:
   - NergYR
 
+# Pas de droit d'administration du dépôt pour le jeton : on ne laisse pas
+# Upptime modifier la description, les sujets et la page d'accueil du dépôt.
+skipDescriptionUpdate: true
+skipTopicsUpdate: true
+skipHomepageUpdate: true
+
 status-website:
   cname: status.endorium.space
+  # Charte EndoriumFort (fichiers de assets/, servis à la racine du site)
+  themeUrl: https://status.endorium.space/endoriumfort.css
+  logoUrl: https://status.endorium.space/endoriumfort-logo.png
+  favicon: https://status.endorium.space/endoriumfort-logo.png
   name: EndoriumFort | État des services
   introTitle: "**État des services EndoriumFort**"
   introMessage: Disponibilité en temps réel du bastion, de la messagerie et des services en ligne d'EndoriumFort.
-  # logoUrl: https://endorium.space/<chemin-du-logo>.svg
-  theme: light
   navbar:
     - title: État
       href: /
