@@ -1,31 +1,138 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Upptime : surveillance des services EndoriumFort
+# Dépôt : Endorium-Group/EndoriumStatus (public), page : https://status.endorium.space
+# Doc : https://upptime.js.org/docs/configuration
+owner: Endorium-Group
+repo: EndoriumStatus
+user-agent: Endorium-Group
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  # ------------------------------ Web (HTTPS) ------------------------------
+  # Par défaut, tout code 2xx/3xx = en ligne. Un certificat expiré ou invalide
+  # fait échouer la requête : le service passe « hors ligne ».
+  - name: Bastion
+    url: https://bastion.endorium.space
+    maxResponseTime: 3000
+  - name: Facturation
+    url: https://invoice.endorium.space
+    maxResponseTime: 3000
+  - name: CRM
+    url: https://crm.endorium.space
+    maxResponseTime: 3000
+  - name: Site endorium.space
+    url: https://endorium.space
+    maxResponseTime: 3000
+
+  # ------------------------------ Messagerie -------------------------------
+  # 587 : la bannière SMTP arrive en clair avant STARTTLS, on vérifie
+  # qu'elle commence par « 220 » (serveur SMTP réellement prêt).
+  - name: Mail SMTP (587)
+    slug: mail-smtp-587
+    check: "tcp"
+    url: mail.endorium.space
+    port: 587
+    __dangerous__body_down_if_regex_missing: "^220"
+  # 465 et 993 sont en TLS dès la connexion : Upptime ne parle pas TLS en
+  # TCP, on vérifie seulement que le port accepte la connexion.
+  - name: Mail SMTPS (465)
+    slug: mail-smtps-465
+    check: "tcp-ping"
+    url: mail.endorium.space
+    port: 465
+  - name: Mail IMAPS (993)
+    slug: mail-imaps-993
+    check: "tcp-ping"
+    url: mail.endorium.space
+    port: 993
+  # Port 25 : les machines GitHub Actions tournent sur Azure, qui bloque le
+  # port 25 sortant. Le test serait toujours en échec, donc désactivé.
+  # - name: Mail SMTP réception (25)
+  #   check: "tcp"
+  #   url: mail.endorium.space
+  #   port: 25
+  #   __dangerous__body_down_if_regex_missing: "^220"
+
+# Chaque panne ouvre une « issue » GitHub assignée ici (notification GitHub
+# par e-mail / appli mobile), refermée automatiquement au retour.
+assignees:
+  - NergYR
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.endorium.space
+  name: EndoriumFort | État des services
+  introTitle: "**État des services EndoriumFort**"
+  introMessage: Disponibilité en temps réel du bastion, de la messagerie et des services en ligne d'EndoriumFort.
+  # logoUrl: https://endorium.space/<chemin-du-logo>.svg
+  theme: light
   navbar:
-    - title: Status
+    - title: État
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+    - title: endorium.space
+      href: https://endorium.space
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+# Textes de la page d'état et du README, en français (clés de
+# upptime/status-page/i18n.yml).
+i18n:
+  activeIncidents: Incidents en cours
+  allSystemsOperational: Tous les services fonctionnent
+  incidentReport: "Rapport de l'incident n° $NUMBER →"
+  activeIncidentSummary: Ouvert le $DATE, $POSTS messages
+  incidentTitle: Détails de l'incident n° $NUMBER
+  incidentDetails: Détails de l'incident
+  incidentFixed: Résolu
+  incidentOngoing: En cours
+  incidentOpenedAt: Ouvert le
+  incidentClosedAt: Fermé le
+  incidentViewOnGitHub: Voir et suivre sur GitHub
+  incidentCommentSummary: Publié le $DATE par $AUTHOR
+  incidentBack: ← Retour à tous les incidents
+  pastIncidents: Incidents passés
+  pastIncidentsResolved: Résolu en $MINUTES minutes, $POSTS messages
+  liveStatus: État en direct
+  overallUptime: "Disponibilité globale : $UPTIME"
+  overallUptimeTitle: Disponibilité globale
+  averageResponseTime: "Temps de réponse moyen : $TIMEms"
+  averageResponseTimeTitle: Temps de réponse moyen
+  sevelDayResponseTime: Temps de réponse sur 7 jours
+  responseTimeMs: Temps de réponse (ms)
+  up: En ligne
+  down: Hors ligne
+  degraded: Dégradé
+  ms: ms
+  loading: Chargement
+  navGitHub: GitHub
+  footer: Cette page est [open source]($REPO), propulsée par [Upptime](https://upptime.js.org)
+  rateLimitExceededTitle: Limite de requêtes atteinte
+  rateLimitExceededIntro: Vous avez dépassé le nombre de requêtes autorisées en une heure. Réessayez plus tard, ou ajoutez un jeton d'accès personnel GitHub.
+  rateLimitExceededWhatDoesErrorMean: Que signifie cette erreur ?
+  rateLimitExceededErrorMeaning: Cette page lit l'état des services via l'API GitHub, qui autorise 60 requêtes par heure et par adresse IP.
+  rateLimitExceededErrorHowCanFix: Comment la corriger ?
+  rateLimitExceededErrorFix: Attendez une heure, ou ajoutez un jeton d'accès personnel GitHub (5 000 requêtes par heure).
+  rateLimitExceededGeneratePAT: Comment créer un jeton d'accès personnel
+  rateLimitExceededHasSet: Un jeton d'accès personnel est enregistré.
+  rateLimitExceededRemoveToken: Supprimer le jeton
+  rateLimitExceededGitHubPAT: Jeton d'accès personnel GitHub
+  rateLimitExceededCopyPastePAT: Collez votre jeton
+  rateLimitExceededSaveToken: Enregistrer le jeton
+  errorTitle: Une erreur s'est produite
+  errorIntro: Impossible de récupérer l'état des services.
+  errorText: Réessayez dans quelques instants.
+  errorHome: Retour à l'accueil
+  pastScheduledMaintenance: Maintenances passées
+  scheduledMaintenance: Maintenance programmée
+  scheduledMaintenanceSummaryStarted: Débutée le $DATE pour $DURATION minutes
+  scheduledMaintenanceSummaryStarts: Débute le $DATE pour $DURATION minutes
+  startedAt: Débutée le
+  startsAt: Débute le
+  duration: Durée
+  durationMin: $DURATION minutes
+  incidentCompleted: Terminée
+  incidentScheduled: Programmée
+  duration24H: 24 h
+  duration7D: 7 j
+  duration30D: 30 j
+  duration1Y: 1 an
+  durationAll: tout
+  locale: fr-FR
+
+# Notifications Discord / Teams / e-mail : se règlent par des secrets du dépôt
+# (voir README.md). Pas de clé « secrets » ici : mode automatique d'Upptime.

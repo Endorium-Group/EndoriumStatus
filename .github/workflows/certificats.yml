@@ -1,0 +1,65 @@
+# Upptime ne prévient pas AVANT l'expiration d'un certificat (il voit
+# seulement le service tomber le jour J). Ce workflow, ajouté à côté de ceux
+# d'Upptime, vérifie chaque matin les certificats et ouvre une issue s'il en
+# reste moins de JOURS_ALERTE jours.
+name: Expiration des certificats
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # tous les jours vers 7 h 17 (heure de Paris en hiver)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  JOURS_ALERTE: 14
+
+jobs:
+  certificats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier les certificats
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          # hôte:port:option openssl (vide = TLS direct)
+          cibles="
+          bastion.endorium.space:443:
+          invoice.endorium.space:443:
+          crm.endorium.space:443:
+          endorium.space:443:
+          mail.endorium.space:587:smtp
+          mail.endorium.space:465:
+          mail.endorium.space:993:
+          "
+          echec=0
+          for c in $cibles; do
+            hote="${c%%:*}"; reste="${c#*:}"; port="${reste%%:*}"; starttls="${reste#*:}"
+            opts=(-connect "$hote:$port" -servername "$hote")
+            [ -n "$starttls" ] && opts+=(-starttls "$starttls")
+            fin=$(timeout 20 openssl s_client "${opts[@]}" </dev/null 2>/dev/null \
+                  | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+            titre="Certificat de $hote:$port"
+            if [ -z "$fin" ]; then
+              msg="Impossible de lire le certificat de $hote:$port."
+              jours=-1
+            else
+              jours=$(( ( $(date -d "$fin" +%s) - $(date +%s) ) / 86400 ))
+              msg="Le certificat de $hote:$port expire le $fin (dans $jours jours)."
+            fi
+            echo "$msg"
+            if [ "$jours" -lt "$JOURS_ALERTE" ]; then
+              echec=1
+              deja=$(gh issue list -R "$REPO" --state open --search "\"$titre\" in:title" --json number --jq 'length')
+              if [ "$deja" = "0" ]; then
+                gh issue create -R "$REPO" --title "$titre : à renouveler" \
+                  --assignee NergYR --body "$msg Vérifier le renouvellement (Caddy / Stalwart)." \
+                  || gh issue create -R "$REPO" --title "$titre : à renouveler" --body "$msg"
+              fi
+            fi
+          done
+          exit $echec
