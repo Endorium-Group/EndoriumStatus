@@ -44,7 +44,9 @@ jobs:
                   | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
             titre="Certificat de $hote:$port"
             if [ -z "$fin" ]; then
-              msg="Impossible de lire le certificat de $hote:$port."
+              # Le plus souvent l'hôte ne répond pas du tout : le dire, avec
+              # l'adresse résolue, plutôt que d'annoncer un renouvellement.
+              msg="Impossible de lire le certificat de $hote:$port : hôte injoignable depuis GitHub (adresse résolue : $(dig +short A "$hote" | tr '\n' ' '))."
               jours=-1
             else
               jours=$(( ( $(date -d "$fin" +%s) - $(date +%s) ) / 86400 ))
@@ -59,6 +61,11 @@ jobs:
                   --assignee NergYR --body "$msg Vérifier le renouvellement (Caddy / Stalwart)." \
                   || gh issue create -R "$REPO" --title "$titre : à renouveler" --body "$msg"
               fi
+            else
+              # Certificat de nouveau valide : on ferme l'alerte restée ouverte.
+              for n in $(gh issue list -R "$REPO" --state open --search "\"$titre\" in:title" --json number --jq '.[].number'); do
+                gh issue close "$n" -R "$REPO" --comment "$msg"
+              done
             fi
           done
           exit $echec
