@@ -4,12 +4,12 @@
     "url": "https://bastion.endorium.space",
     "icon": "https://icons.duckduckgo.com/ip3/bastion.endorium.space.ico",
     "slug": "bastion",
-    "status": "up",
-    "uptime": "22.04%",
-    "uptimeDay": "10.42%",
-    "uptimeWeek": "22.04%",
-    "uptimeMonth": "22.04%",
-    "uptimeYear": "22.04%",
+    "status": "down",
+    "uptime": "29.14%",
+    "uptimeDay": "72.45%",
+    "uptimeWeek": "29.14%",
+    "uptimeMonth": "29.14%",
+    "uptimeYear": "29.14%",
     "time": 425,
     "timeDay": 309,
     "timeWeek": 425,
@@ -21,7 +21,8 @@
       "2026-12-09": 1440,
       "2026-12-08": 1440,
       "2026-12-07": 1440,
-      "2026-12-06": 1222
+      "2026-12-06": 1222,
+      "2026-12-11": 10
     }
   },
   {
@@ -29,12 +30,12 @@
     "url": "https://invoice.endorium.space",
     "icon": "https://icons.duckduckgo.com/ip3/invoice.endorium.space.ico",
     "slug": "facturation",
-    "status": "up",
-    "uptime": "22.15%",
-    "uptimeDay": "10.41%",
-    "uptimeWeek": "22.15%",
-    "uptimeMonth": "22.15%",
-    "uptimeYear": "22.15%",
+    "status": "down",
+    "uptime": "29.29%",
+    "uptimeDay": "72.79%",
+    "uptimeWeek": "29.29%",
+    "uptimeMonth": "29.29%",
+    "uptimeYear": "29.29%",
     "time": 372,
     "timeDay": 302,
     "timeWeek": 372,
@@ -46,7 +47,8 @@
       "2026-12-09": 1440,
       "2026-12-08": 1440,
       "2026-12-07": 1440,
-      "2026-12-06": 1217
+      "2026-12-06": 1217,
+      "2026-12-11": 5
     }
   },
   {
@@ -54,12 +56,12 @@
     "url": "https://crm.endorium.space",
     "icon": "https://icons.duckduckgo.com/ip3/crm.endorium.space.ico",
     "slug": "crm",
-    "status": "up",
-    "uptime": "22.25%",
-    "uptimeDay": "10.41%",
-    "uptimeWeek": "22.25%",
-    "uptimeMonth": "22.25%",
-    "uptimeYear": "22.25%",
+    "status": "down",
+    "uptime": "29.44%",
+    "uptimeDay": "73.12%",
+    "uptimeWeek": "29.44%",
+    "uptimeMonth": "29.44%",
+    "uptimeYear": "29.44%",
     "time": 459,
     "timeDay": 386,
     "timeWeek": 459,
@@ -71,7 +73,8 @@
       "2026-12-09": 1440,
       "2026-12-08": 1440,
       "2026-12-07": 1440,
-      "2026-12-06": 1212
+      "2026-12-06": 1212,
+      "2026-12-11": 0
     }
   },
   {
