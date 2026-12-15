@@ -4,12 +4,12 @@
     "url": "https://bastion.endorium.space",
     "icon": "https://icons.duckduckgo.com/ip3/bastion.endorium.space.ico",
     "slug": "bastion",
-    "status": "up",
-    "uptime": "20.32%",
-    "uptimeDay": "8.20%",
-    "uptimeWeek": "11.52%",
-    "uptimeMonth": "20.32%",
-    "uptimeYear": "20.32%",
+    "status": "down",
+    "uptime": "24.40%",
+    "uptimeDay": "63.14%",
+    "uptimeWeek": "19.37%",
+    "uptimeMonth": "24.40%",
+    "uptimeYear": "24.40%",
     "time": 421,
     "timeDay": 401,
     "timeWeek": 340,
@@ -25,7 +25,8 @@
       "2026-12-14": 620,
       "2026-12-13": 1440,
       "2026-12-12": 1440,
-      "2026-12-11": 1216
+      "2026-12-11": 1216,
+      "2026-12-15": 10
     }
   },
   {
@@ -33,12 +34,12 @@
     "url": "https://invoice.endorium.space",
     "icon": "https://icons.duckduckgo.com/ip3/invoice.endorium.space.ico",
     "slug": "facturation",
-    "status": "up",
-    "uptime": "20.42%",
-    "uptimeDay": "8.20%",
-    "uptimeWeek": "11.57%",
-    "uptimeMonth": "20.42%",
-    "uptimeYear": "20.42%",
+    "status": "down",
+    "uptime": "24.52%",
+    "uptimeDay": "63.47%",
+    "uptimeWeek": "19.47%",
+    "uptimeMonth": "24.52%",
+    "uptimeYear": "24.52%",
     "time": 378,
     "timeDay": 413,
     "timeWeek": 339,
@@ -54,7 +55,8 @@
       "2026-12-14": 620,
       "2026-12-13": 1440,
       "2026-12-12": 1440,
-      "2026-12-11": 1211
+      "2026-12-11": 1211,
+      "2026-12-15": 5
     }
   },
   {
@@ -62,12 +64,12 @@
     "url": "https://crm.endorium.space",
     "icon": "https://icons.duckduckgo.com/ip3/crm.endorium.space.ico",
     "slug": "crm",
-    "status": "up",
-    "uptime": "20.52%",
-    "uptimeDay": "8.19%",
-    "uptimeWeek": "11.62%",
-    "uptimeMonth": "20.52%",
-    "uptimeYear": "20.52%",
+    "status": "down",
+    "uptime": "24.65%",
+    "uptimeDay": "63.81%",
+    "uptimeWeek": "19.56%",
+    "uptimeMonth": "24.65%",
+    "uptimeYear": "24.65%",
     "time": 465,
     "timeDay": 502,
     "timeWeek": 425,
@@ -83,7 +85,8 @@
       "2026-12-14": 621,
       "2026-12-13": 1440,
       "2026-12-12": 1440,
-      "2026-12-11": 1206
+      "2026-12-11": 1206,
+      "2026-12-15": 0
     }
   },
   {
