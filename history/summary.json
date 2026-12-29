@@ -4,15 +4,15 @@
     "url": "https://bastion.endorium.space",
     "icon": "https://icons.duckduckgo.com/ip3/bastion.endorium.space.ico",
     "slug": "bastion",
-    "status": "up",
-    "uptime": "40.33%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "73.32%",
-    "uptimeMonth": "40.33%",
-    "uptimeYear": "40.33%",
+    "status": "down",
+    "uptime": "41.95%",
+    "uptimeDay": "99.31%",
+    "uptimeWeek": "75.90%",
+    "uptimeMonth": "41.95%",
+    "uptimeYear": "41.95%",
     "time": 413,
     "timeDay": 376,
-    "timeWeek": 448,
+    "timeWeek": 428,
     "timeMonth": 413,
     "timeYear": 413,
     "dailyMinutesDown": {
@@ -35,7 +35,8 @@
       "2026-12-19": 213,
       "2026-12-22": 696,
       "2026-12-24": 902,
-      "2026-12-23": 1440
+      "2026-12-23": 1440,
+      "2026-12-29": 10
     }
   },
   {
@@ -43,15 +44,15 @@
     "url": "https://invoice.endorium.space",
     "icon": "https://icons.duckduckgo.com/ip3/invoice.endorium.space.ico",
     "slug": "facturation",
-    "status": "up",
-    "uptime": "40.45%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "73.37%",
-    "uptimeMonth": "40.45%",
-    "uptimeYear": "40.45%",
+    "status": "down",
+    "uptime": "42.08%",
+    "uptimeDay": "99.65%",
+    "uptimeWeek": "75.95%",
+    "uptimeMonth": "42.08%",
+    "uptimeYear": "42.08%",
     "time": 385,
     "timeDay": 396,
-    "timeWeek": 428,
+    "timeWeek": 407,
     "timeMonth": 385,
     "timeYear": 385,
     "dailyMinutesDown": {
@@ -74,7 +75,8 @@
       "2026-12-19": 208,
       "2026-12-22": 692,
       "2026-12-24": 902,
-      "2026-12-23": 1440
+      "2026-12-23": 1440,
+      "2026-12-29": 5
     }
   },
   {
@@ -82,15 +84,15 @@
     "url": "https://crm.endorium.space",
     "icon": "https://icons.duckduckgo.com/ip3/crm.endorium.space.ico",
     "slug": "crm",
-    "status": "up",
-    "uptime": "42.52%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "75.71%",
-    "uptimeMonth": "42.52%",
-    "uptimeYear": "42.52%",
+    "status": "down",
+    "uptime": "44.10%",
+    "uptimeDay": "99.99%",
+    "uptimeWeek": "76.00%",
+    "uptimeMonth": "44.10%",
+    "uptimeYear": "44.10%",
     "time": 493,
     "timeDay": 513,
-    "timeWeek": 563,
+    "timeWeek": 536,
     "timeMonth": 493,
     "timeYear": 493,
     "dailyMinutesDown": {
@@ -113,7 +115,8 @@
       "2026-12-19": 203,
       "2026-12-24": 902,
       "2026-12-23": 1440,
-      "2026-12-22": 106
+      "2026-12-22": 106,
+      "2026-12-29": 0
     }
   },
   {
